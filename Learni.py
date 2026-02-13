@@ -1,9 +1,9 @@
 print("Hello Crazyyyyy")
-print("Lets Strat coding ✌️😊")
+print("Lets Strat coding")
 try:
     sum=2/0
 except Exception:
-    print("FAHHHHH😎")
+    print("exception occured ")
 
 
 
@@ -14,11 +14,11 @@ for num in numbers:
         result = 10 / num
         print(f"Result: {result}")
     except ZeroDivisionError:
-        print("Error: Division by zero!😉")
+        print("Error: Division by zero!")
     except Exception as e:
-        print("Unknown Error:😏", e)
+        print("Unknown Error:", e)
     finally:
-       print("thank you 🤩")    
+       print("thank you ")    
 
 
 
@@ -27,13 +27,13 @@ def validateAge(age):
     if age<18:
         raise Exception("Invaliddd AGE")
     else:
-        print("Adult 😒")
+        print("Adult ")
 
-age=int(input("Enter ur age 🤔 im doubtfull 🤔\n"))
+age=int(input("Enter ur age  im doubtfull \n"))
 try:
     validateAge(age)
 except Exception as e:
-    print("UUU CRAZYYYY PERSONNN🫤\t",e)
+    print("UUU CRAZYYYY PERSONNN\t",e)
 
 class LessAgeException(Exception):
     pas
