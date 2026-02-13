@@ -1,0 +1,131 @@
+
+Title: Student Records Management System using Python (OOP + Files + List/Set/Dictionary)
+
+Problem Description:
+You are required to develop a Student Records Management System using Python. The system must be menu-driven and must follow a multi-file modular structure.
+
+The program will store student details and allow the user to perform different operations such as adding, viewing, updating, searching, and deleting student records.
+
+All student data must be permanently stored in a file so that the data remains available even after the program is closed.
+
+---
+
+Functional Requirements (What Needs to Be Built):
+
+1. Use of Python Data Structures
+
+You must use the following:
+
+* List: To store multiple student records temporarily in the program.
+
+* Dictionary: Each student record must be stored as a dictionary with the following keys:
+  Roll Number
+  Name
+  Age
+  Course
+  Example format:
+  {"roll": "101", "name": "Ravi", "age": 20, "course": "Python"}
+
+* Set: You must maintain a set of unique course names offered by students. Example:
+  {"Python", "Java", "AI"}
+
+---
+
+2. Use of OOP Concepts
+
+You must create at least:
+
+Class Student:
+
+* Should store roll, name, age, and course.
+* Should have a method to convert the student object into a dictionary.
+
+Class StudentManager:
+
+* Loading data from file
+* Saving data to file
+* Adding a student
+* Searching a student
+* Displaying all students
+* Updating a student
+* Deleting a student
+
+---
+
+3. File Handling Requirements:
+
+* All student data must be stored in a text or JSON file.
+* When the program starts, it must load existing data from the file.
+* After adding, updating, or deleting a student, the new data must be saved back to the file.
+
+---
+
+4. Multi-File Project Structure:
+
+Your project must be separated into multiple Python files such as:
+
+student.py   → Contains Student class
+manager.py   → Contains StudentManager class
+main.py      → Contains menu-driven user interface
+data.txt     → File for permanent data storage
+
+---
+
+5. Menu-Driven Program:
+
+The main program must display a menu like:
+
+1. Add Student
+2. View All Students
+3. Search Student
+4. Update Student
+5. Delete Student
+6. View Unique Courses
+7. Exit
+
+The menu should repeat until the user chooses "Exit".
+
+---
+
+6. Logic Requirements:
+
+Add Student:
+
+* Input roll number, name, age, and course.
+* Store the data as a dictionary in a list.
+* Add the course name to the set.
+* Save all updated data to the file.
+
+View All Students:
+
+* Display the details of every student clearly.
+
+Search Student:
+
+* Search students using roll number.
+* Show details if found.
+
+Update Student:
+
+* Find the student using roll number.
+* Update name, age, or course.
+* Save updated data to the file.
+
+Delete Student:
+
+* Remove the student from the list.
+* Save updated data to the file.
+
+View Unique Courses:
+
+* Display all course names stored in the set.
+
+---
+
+
+Previous
+Next
+
+Download
+
+Close Modal

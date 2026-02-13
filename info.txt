@@ -1,0 +1,828 @@
+#==============================================================
+#                 PYTHON INPUT 
+#==============================================================
+
+INTRODUCTION:
+-------------
+The input() function in Python is used to take input from the user.
+Whatever the user types → comes as a STRING by default.
+
+==============================================================
+1) BASIC INPUT
+==============================================================
+
+SYNTAX:
+-------
+value = input("Enter something: ")
+
+EXAMPLE:
+--------
+name = input("Enter your name: ")
+print("Hello,", name)
+
+
+==============================================================
+2) TAKING INTEGER INPUT
+==============================================================
+
+EXPLANATION:
+-------------
+input() returns string → must convert to int
+
+EXAMPLE:
+--------
+age = int(input("Enter your age: "))
+print("You are", age, "years old.")
+
+
+==============================================================
+3) TAKING FLOAT INPUT
+==============================================================
+
+EXAMPLE:
+--------
+price = float(input("Enter price: "))
+print("Final Price =", price)
+
+
+==============================================================
+4) TAKING MULTIPLE INPUTS IN ONE LINE (split)
+==============================================================
+
+split() → breaks the input based on spaces  
+map() → converts each value into desired type  
+
+EXAMPLE 1 (two ints):
+----------------------
+a, b = map(int, input("Enter two numbers: ").split())
+print(a + b)
+
+INPUT:
+10 20
+
+OUTPUT:
+30
+
+EXAMPLE 2 (three floats):
+-------------------------
+x, y, z = map(float, input("Enter three decimals: ").split())
+print(x, y, z)
+
+
+==============================================================
+5) TAKING LIST INPUT
+==============================================================
+
+CASE 1: List of integers
+------------------------
+nums = list(map(int, input("Enter numbers: ").split()))
+print(nums)
+
+INPUT:
+10 20 30 40
+
+OUTPUT:
+[10, 20, 30, 40]
+
+
+CASE 2: List of strings
+------------------------
+words = input("Enter words: ").split()
+print(words)
+
+OUTPUT:
+["hello", "world"]
+
+
+==============================================================
+6) TAKING COMMA-SEPARATED INPUT
+==============================================================
+
+Split by comma → .split(",")
+
+Example:
+--------
+data = input("Enter values: ").split(",")
+print(data)
+
+INPUT:
+a,b,c
+
+OUTPUT:
+['a', 'b', 'c']
+
+
+==============================================================
+7) ADVANCED: EVAL() FUNCTION
+==============================================================
+
+eval() → evaluates expression as Python code  
+(⚠️ not safe for user-facing apps, but great for learning)
+
+EXAMPLE 1:
+----------
+x = eval("10 + 20")
+print(x)     # Output: 30
+
+
+EXAMPLE 2: Taking math expression from user
+-------------------------------------------
+expr = input("Enter expression (ex: 10+5*2): ")
+result = eval(expr)
+print("Result =", result)
+
+INPUT:
+10+5*2
+
+OUTPUT:
+20
+
+
+EXAMPLE 3: Evaluating list from user
+------------------------------------
+lst = eval(input("Enter a list: "))
+
+INPUT:
+[10,20,30]
+
+OUTPUT:
+[10, 20, 30]
+
+
+==============================================================
+8) USING input() WITH CONDITIONALS
+==============================================================
+
+Example:
+--------
+name = input("Enter name: ")
+if name == "admin":
+    print("Welcome Admin!")
+else:
+    print("Hello User!")
+
+
+==============================================================
+9) USING strip(), lstrip(), rstrip()
+==============================================================
+
+strip()  → removes spaces from both sides  
+lstrip() → removes spaces from left  
+rstrip() → removes spaces from right  
+
+EXAMPLES:
+---------
+text = "   hello world   "
+
+print(text.strip())   # "hello world"
+print(text.lstrip())  # "hello world   "
+print(text.rstrip())  # "   hello world"
+
+
+==============================================================
+10) STRING INPUT CLEANING
+==============================================================
+
+lower()  → convert to lowercase  
+upper()  → convert to uppercase  
+title()  → first letter capital  
+
+Example:
+--------
+s = input("Enter text: ").lower()
+print("Cleaned text =", s)
+
+INPUT:
+HeLLo
+
+OUTPUT:
+hello
+
+
+==============================================================
+11) JOIN FUNCTION (opposite of split)
+==============================================================
+
+Example:
+--------
+words = ["Python", "is", "awesome"]
+sentence = " ".join(words)
+print(sentence)
+
+OUTPUT:
+Python is awesome
+
+
+==============================================================
+12) REPLACE FUNCTION
+==============================================================
+
+Example:
+--------
+text = "I like Java"
+text = text.replace("Java", "Python")
+print(text)
+
+OUTPUT:
+I like Python
+
+
+==============================================================
+13) CHECK FUNCTIONS (isnumeric, isalpha, isalnum)
+==============================================================
+
+EXAMPLE:
+--------
+s = input("Enter string: ")
+
+print(s.isalpha())   # a-z only
+print(s.isnumeric()) # 0-9 only
+print(s.isalnum())   # a-z + 0-9
+
+
+==============================================================
+14) FULL PROGRAM USING EVERYTHING
+==============================================================
+
+Example:
+--------
+# Take name, marks and calculate average of marks
+
+name = input("Enter your name: ").title()
+marks = list(map(int, input("Enter marks: ").split()))
+
+average = sum(marks) / len(marks)
+
+print("Student:", name)
+print("Marks:", marks)
+print("Average =", average)
+
+Sample Input:
+john
+90 80 70
+
+Sample Output:
+Student: John
+Marks: [90, 80, 70]
+Average = 80.0
+
+----------------------------------------------------------------------------------------------------------------------------------------
+
+INTRODUCTION:
+-------------
+A Python dictionary is a data structure that stores data in the form of
+KEY : VALUE pairs.
+
+It is similar to:
+- English dictionary → Word : Meaning  
+- Real life → RollNo : StudentName  
+- Programming → ID : Data  
+
+Example:-
+--------
+student = {
+    "name": "John",
+    "age": 20,
+    "marks": 85
+}
+
+Dictionaries are extremely powerful because:
+- They provide VERY FAST lookup (O(1))
+- They allow easy updates
+- They allow flexible data formats
+
+
+=======================================================================
+KEY PROPERTIES:
+=======================================================================
+
+1) Dictionary is **unordered** (Python 3.7+ preserves insertion order,
+   but it should not be relied on for logic).
+
+2) Keys must be **unique**.
+
+3) Keys must be **immutable**:
+   - ✔ integers
+   - ✔ strings
+   - ✔ tuples
+   - ✘ lists
+   - ✘ sets
+
+4) Values can be ANYTHING:
+   - int, float, string
+   - list, tuple, dict
+   - custom objects
+
+5) Dictionary is **mutable** (we can modify it).
+
+
+=======================================================================
+INTERNAL WORKING 
+=======================================================================
+
+How does Python retrieve values so fast?
+
+When you do:
+value = dict[key]
+
+Python does NOT search one by one.  
+Instead, Python uses **hashing**.
+
+-------------------------------------------------------
+WHAT IS HASHING?
+-------------------------------------------------------
+A hash is a unique number created from the key using a hash function.
+
+Example:
+hash("apple") → 892374982374  
+hash("banana") → 671456512334  
+
+Python stores dictionary items in a special table called **Hash Table**.
+
+-------------------------------------------------------
+HOW WORKS INTERNALLY:
+-------------------------------------------------------
+1) When you add a key:
+   → Python calculates its hash  
+   → Stores value in a position based on hash  
+
+2) When you access key:
+   → Python again generates hash  
+   → Directly jumps to memory position  
+   → Returns value instantly  
+
+No looping, no searching → **O(1) time**.
+
+This is why dictionaries are super fast.
+
+
+=======================================================================
+COMMON OPERATIONS
+=======================================================================
+
+1) Create dictionary:
+---------------------
+d = {"name": "Ram", "age": 22}
+
+2) Access value:
+----------------
+d["name"]
+
+3) Add new pair:
+----------------
+d["city"] = "Delhi"
+
+4) Update value:
+----------------
+d["age"] = 25
+
+5) Delete key:
+--------------
+del d["city"]
+
+6) Check if key exists:
+-----------------------
+"name" in d
+
+7) Get list of keys:
+--------------------
+d.keys()
+
+8) Get list of values:
+----------------------
+d.values()
+
+9) Loop through dictionary:
+---------------------------
+for key, value in d.items():
+    print(key, value)
+
+========================================================
+        DSA  
+========================================================
+
+--------------------------------------------------------
+INTRODUCTION 
+--------------------------------------------------------
+DSA = Data Structures + Algorithms
+
+Time Complexity → How time grows as input size (n) grows  
+Space Complexity → How much extra memory your algorithm uses  
+
+Common Complexities:
+O(1), O(log n), O(n), O(n log n), O(n²), O(2ⁿ), O(n!)
+
+--------------------------------------------------------
+ PROBLEM 1 — FIND LARGEST NUMBER IN A LIST
+--------------------------------------------------------
+
+DESCRIPTION:
+------------
+Given a list of integers, return the largest element.
+
+SAMPLE INPUT:
+-------------
+[10, 5, 20, 8]
+
+SAMPLE OUTPUT:
+--------------
+20
+
+LOGIC:
+------
+- Assume first element is maximum  
+- Loop through each number  
+- If a number is bigger → update max  
+- Return the max at the end  
+
+PYTHON CODE:
+------------
+def find_largest(nums):
+    max_val = nums[0]
+
+    for num in nums:
+        if num > max_val:
+            max_val = num
+    
+    return max_val
+
+# Example
+print(find_largest([10, 5, 20, 8]))   # Output: 20
+
+
+TIME COMPLEXITY (DETAILED):
+---------------------------
+We visit each element exactly once → O(n)
+
+SPACE COMPLEXITY:
+-----------------
+We use only 1 extra variable (max_val) → O(1)
+Constant space.
+
+
+
+--------------------------------------------------------
+ PROBLEM 2 — COUNT EVEN NUMBERS IN A LIST
+--------------------------------------------------------
+
+DESCRIPTION:
+------------
+Given a list of integers, count how many are even.
+
+SAMPLE INPUT:
+-------------
+[2, 7, 8, 10]
+
+SAMPLE OUTPUT:
+--------------
+3
+
+LOGIC:
+------
+- Initialize counter = 0  
+- Loop through numbers  
+- If num % 2 == 0, increment counter  
+- Return count  
+
+PYTHON CODE:
+------------
+def count_even(nums):
+    count = 0
+
+    for num in nums:
+        if num % 2 == 0:
+            count += 1
+    
+    return count
+
+# Example
+print(count_even([2, 7, 8, 10]))   # Output: 3
+
+
+TIME COMPLEXITY:
+----------------
+Loop runs n times → O(n)
+
+SPACE COMPLEXITY:
+-----------------
+Only a counter variable used → O(1)
+
+
+
+--------------------------------------------------------
+ PROBLEM 3 — REVERSE A STRING (WITHOUT slicing)
+--------------------------------------------------------
+
+DESCRIPTION:
+------------
+Reverse a given string manually.
+
+SAMPLE INPUT:
+-------------
+"hello"
+
+SAMPLE OUTPUT:
+--------------
+"olleh"
+
+LOGIC:
+------
+- Start from last index  
+- Append characters one by one  
+- Build a new reversed string  
+
+PYTHON CODE:
+------------
+def reverse_string(text):
+    reversed_text = ""
+
+    for i in range(len(text) - 1, -1, -1):
+        reversed_text += text[i]
+    
+    return reversed_text
+
+# Example
+print(reverse_string("hello"))   # Output: "olleh"
+
+
+TIME COMPLEXITY:
+----------------
+Loop runs n times → O(n)
+
+SPACE COMPLEXITY:
+-----------------
+We create a new string of size n → O(n)
+
+
+
+--------------------------------------------------------
+ PROBLEM 4 — CHECK IF STRING IS PALINDROME
+--------------------------------------------------------
+
+DESCRIPTION:
+------------
+A palindrome reads the same forward & backward.
+
+SAMPLE INPUT:
+-------------
+"level"
+
+SAMPLE OUTPUT:
+--------------
+True
+
+LOGIC:
+------
+- Reverse the string manually  
+- Compare reversed with original  
+- If equal → palindrome  
+
+PYTHON CODE:
+------------
+def is_palindrome(s):
+    reversed_s = ""
+
+    # reverse manually
+    for i in range(len(s) - 1, -1, -1):
+        reversed_s += s[i]
+
+    return reversed_s == s
+
+# Example
+print(is_palindrome("level"))   # Output: True
+
+
+TIME COMPLEXITY:
+----------------
+Reversing takes n steps → O(n)  
+Comparison also takes n steps → O(n)
+
+Total = O(n)
+
+SPACE COMPLEXITY:
+-----------------
+We store reversed string → O(n)
+
+
+
+--------------------------------------------------------
+ PROBLEM 5 — LINEAR SEARCH (FIND INDEX OF TARGET)
+--------------------------------------------------------
+
+DESCRIPTION:
+------------
+Return the index of the target number.  
+If not found → return -1.
+
+SAMPLE INPUT:
+-------------
+nums = [4, 9, 2, 7]  
+target = 2
+
+SAMPLE OUTPUT:
+--------------
+2
+
+LOGIC:
+------
+- Loop through each index  
+- If nums[i] == target → return i  
+- If loop ends without finding → return -1  
+
+PYTHON CODE:
+------------
+def linear_search(nums, target):
+    for i in range(len(nums)):
+        if nums[i] == target:
+            return i
+    return -1
+
+# Example
+print(linear_search([4, 9, 2, 7], 2))   # Output: 2
+
+
+TIME COMPLEXITY:
+----------------
+Worst case → target at end or not present  
+We check all n elements → O(n)
+
+Best case → target at index 0 → O(1)
+
+SPACE COMPLEXITY:
+-----------------
+No extra space used → O(1) 
+
+==========================================
+
+
+
+--------------------------------------------------------
+ PROBLEM 6 — FIND SECOND LARGEST ELEMENT
+--------------------------------------------------------
+
+DESCRIPTION:
+------------
+Given a list of integers, return the second largest element.
+
+SAMPLE INPUT:
+-------------
+[10, 40, 30, 20]
+
+SAMPLE OUTPUT:
+--------------
+30
+
+LOGIC:
+------
+- First find the largest element.
+- Initialize second largest as something very small.
+- Loop again OR track both largest & second largest in one loop.
+- Update them accordingly.
+
+PYTHON CODE:
+------------
+def second_largest(nums):
+    largest = float('-inf')
+    second = float('-inf')
+
+    for num in nums:
+        if num > largest:
+            second = largest
+            largest = num
+        elif num > second and num != largest:
+            second = num
+
+    return second
+
+# Example
+print(second_largest([10, 40, 30, 20]))   # Output: 30
+
+
+TIME COMPLEXITY:
+----------------
+Single loop → O(n)
+
+SPACE COMPLEXITY:
+-----------------
+Only two extra variables → O(1)
+
+
+
+--------------------------------------------------------
+ PROBLEM 7 — COUNT FREQUENCY OF EACH ELEMENT
+--------------------------------------------------------
+
+DESCRIPTION:
+------------
+Given a list, count how many times each element appears.
+
+SAMPLE INPUT:
+-------------
+[1, 2, 2, 3, 3, 3]
+
+SAMPLE OUTPUT:
+--------------
+{1: 1, 2: 2, 3: 3}
+
+LOGIC:
+------
+- Create an empty dictionary.
+- Loop through list.
+- If number not seen → set frequency = 1.
+- If already seen → increment its count.
+- Return dictionary.
+
+PYTHON CODE:
+------------
+def count_frequency(nums):
+    freq = {}
+
+    for num in nums:
+        if num not in freq:
+            freq[num] = 1
+        else:
+            freq[num] += 1
+    
+    return freq
+
+# Example
+print(count_frequency([1, 2, 2, 3, 3, 3]))  
+# Output: {1: 1, 2: 2, 3: 3}
+
+
+TIME COMPLEXITY:
+----------------
+Each element processed once → O(n)
+
+SPACE COMPLEXITY:
+-----------------
+Dictionary stores all unique elements → O(k)
+(k = number of distinct values, worst-case k = n)
+
+
+
+--------------------------------------------------------
+ PROBLEM 8 — MERGE TWO SORTED LISTS (NO LIBRARIES)
+--------------------------------------------------------
+
+DESCRIPTION:
+------------
+Given two sorted lists, merge them into a single sorted list.
+
+SAMPLE INPUT:
+-------------
+A = [1, 3, 5]
+B = [2, 4, 6]
+
+SAMPLE OUTPUT:
+--------------
+[1, 2, 3, 4, 5, 6]
+
+LOGIC:
+------
+- Use two pointers: i for A, j for B.
+- Compare A[i] and B[j].
+- Append smaller value to new list.
+- Move that pointer forward.
+- If one list ends → copy remaining elements.
+
+PYTHON CODE:
+------------
+def merge_sorted_lists(A, B):
+    i = j = 0
+    merged = []
+
+    while i < len(A) and j < len(B):
+        if A[i] < B[j]:
+            merged.append(A[i])
+            i += 1
+        else:
+            merged.append(B[j])
+            j += 1
+
+    # add remaining
+    while i < len(A):
+        merged.append(A[i])
+        i += 1
+
+    while j < len(B):
+        merged.append(B[j])
+        j += 1
+
+    return merged
+
+# Example
+print(merge_sorted_lists([1, 3, 5], [2, 4, 6]))  
+# Output: [1, 2, 3, 4, 5, 6]
+
+
+TIME COMPLEXITY:
+----------------
+We traverse both lists once → O(n + m)
+
+SPACE COMPLEXITY:
+-----------------
+We create a merged l
+
+
+

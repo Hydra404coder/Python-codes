@@ -1,0 +1,8 @@
+[
+    {
+        "roll": "102",
+        "name": "akhil",
+        "age": 20,
+        "course": "AIML"
+    }
+]
